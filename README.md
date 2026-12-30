@@ -21,7 +21,7 @@ HF_AGENT_CODE=<enter your HuggingFace agent code here>
 " > .env.prod
 ```
 
-Then you can just run _agent.ipynb_ and verify the results.
+Then complete the environment file with the proper variables and run _agent.ipynb_ to verify the results.
 
 ## Results 
 
