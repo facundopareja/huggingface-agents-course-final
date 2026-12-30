@@ -6,15 +6,13 @@ You'll notice the external files that should be retrieved from the API are inste
 
 ## Tools 
 
-The following tools were developed and integrated:
+The following tools were developed and integrated into the base ones plus Wikipedia Search.
  
 - **Audio Transcriber**: Uses a local, specialized OpenAI model (Whisper) to transcribe an audio file.
 - **Image Parser**: Loads and returns an image file. 
 - **Video Analyzer**: Uses a combination of Whisper and yt-dlp, OpenCV to sample and/or transcribe a video.
 - **File parser**: Returns the file read as a string. 
-- **Spreadhseet parser**: Prints the contents of the spreadsheet like _Row N is C1,C2,C3..._
-
-The rest of the tools consisted of the base ones plus Wikipedia Search
+- **Spreadsheet parser**: Prints the contents of the spreadsheet with format _Row N is C1,C2,C3..._
 
 ## How to run
 
@@ -33,9 +31,9 @@ Then complete the environment file with the proper variables and run _agent.ipyn
 
 ## Results 
 
-The agent was developed/tested using GPT-4o, and it achieved a score of 60/100 so far. Each full run is around a dollar.
+The agent was developed/tested using _GPT-4o_, and it achieved a score of 60/100 so far. Each full run is around a dollar.
 
 ### Known issues
 
-- Results tend to fail when the question relies heavily on web searching. I'm guessing those could improved using GoogleSearch.
+- Results tend to fail when the solution relies heavily on web searching. I'm guessing those could improved using GoogleSearch.
 - yt-dlp might get an HTTP 403 when trying to download a video, causing VideoAnalyzer to fail in return.
