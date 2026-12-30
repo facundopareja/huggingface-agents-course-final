@@ -37,3 +37,4 @@ The agent was developed/tested using _GPT-4o_, and it achieved a score of 60/100
 
 - Results tend to fail when the solution relies heavily on web searching. I'm guessing those could improved using GoogleSearch.
 - yt-dlp might get an HTTP 403 when trying to download a video, causing VideoAnalyzer to fail in return.
+- There's not much fallback code if some of the tools/APIs fail. Since this is just for practice, I won't be fixing it anytime soon.
