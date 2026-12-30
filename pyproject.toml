@@ -9,7 +9,9 @@ dependencies = [
     "markdownify>=1.2.4",
     "openai-whisper>=20250625",
     "opencv-python>=5.1.0.95",
+    "openpyxl>=3.1.5",
     "requests>=2.34.2",
     "smolagents[openai]>=1.26.2",
+    "wikipedia-api>=0.17.0",
     "yt-dlp>=2026.12.12",
 ]

@@ -30,11 +30,15 @@ def download_youtube_video(url):
 
 class VideoAnalyzerTool(Tool):
     name = "video_analyzer"
-    description = "Returns both images and a transcript of the video received by parameter."
+    description = "Returns both images and a transcript of the video received by parameter. You can opt out of the transcription."
     inputs = {
         "target": {
             "type": "string",
             "description": "The name of the file you want parsed. It also accepts Youtube links",
+        },
+        "transcribe": {
+            "type": "boolean",
+            "description": "Whether you want the video to be transcribed or not",
         },
     }
     output_type = "string"
@@ -44,7 +48,7 @@ class VideoAnalyzerTool(Tool):
         self.pending = []
         self.model = whisper.load_model(size)
 
-    def forward(self, target: str) -> str:
+    def forward(self, target: str, transcribe: bool) -> str:
         assert isinstance(target, str), "Your target must be a string"
         try:
             if re.match("https://www.youtube", target):
@@ -58,12 +62,18 @@ class VideoAnalyzerTool(Tool):
                             with yt_dlp.YoutubeDL(opts) as ydl:
                                 ydl.download([target])
                         self.pending = video_to_frames(cap=cv2.VideoCapture(f"{tmp}/video.mp4"))
-                        transcribed_text = self.model.transcribe(f"{tmp}/audio.m4a")["text"]
+                        if transcribe: 
+                            transcribed_text = self.model.transcribe(f"{tmp}/audio.m4a")["text"]
+                        else:
+                            return "You opted out of text transcription."
 
             else:
                 path = f"files/{target}"
                 self.pending = video_to_frames(cap=cv2.VideoCapture(path))
-                transcribed_text = self.model.transcribe(path)["text"]
+                if transcribe:
+                    transcribed_text = self.model.transcribe(path)["text"]
+                else:
+                    return "You opted out of text transcription."
             return f"This is the transcribed text: {transcribed_text}"
         except RuntimeError:
             return "The file doesn't exist or it's not a valid image/video file."
